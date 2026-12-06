@@ -4,8 +4,8 @@ SetFont "Segoe UI" 9
 
 !include WinMessages.nsh
 
-!define INSTALLATION_LAYOUT_REGISTRY_KEY "Software\reF1nd\sing-box"
-!define TAILDROP_VERB_REGISTRY_KEY "Software\Classes\*\shell\Taildrop-reF1nd"
+!define INSTALLATION_LAYOUT_REGISTRY_KEY "Software\xuzhimo\sing-box"
+!define TAILDROP_VERB_REGISTRY_KEY "Software\Classes\*\shell\Taildrop-xuzhimo"
 
 !ifndef BUILD_UNINSTALLER
   !include StrContains.nsh
@@ -815,7 +815,7 @@ FunctionEnd
   StrCpy $installationFailureTimer ""
   StrCpy $dataMigrationPrepared 0
   SetShellVarContext all
-  StrCpy $daemonDataDirectory "$APPDATA\sing-box-daemon-reF1nd"
+  StrCpy $daemonDataDirectory "$APPDATA\sing-box-daemon-xuzhimo"
   StrCpy $0 0
   ReadRegDWORD $0 HKLM "${INSTALLATION_LAYOUT_REGISTRY_KEY}" "LayoutVersion"
   ${if} $0 == 2
@@ -838,14 +838,14 @@ FunctionEnd
     Pop $installationID
   ${endif}
   ${if} $daemonDataDirectory == ""
-    StrCpy $daemonDataDirectory "$APPDATA\sing-box-daemon-reF1nd"
+    StrCpy $daemonDataDirectory "$APPDATA\sing-box-daemon-xuzhimo"
   ${endif}
   StrCpy $previousApplicationDataDirectory $applicationDataDirectory
   StrCpy $previousDaemonDataDirectory $daemonDataDirectory
   StrCpy $previousInstallationID $installationID
   ${if} $hasExistingInstallation == 0
     ${if} $applicationDataDirectory == ""
-      StrCpy $applicationDataDirectory "$APPDATA\sing-box-reF1nd"
+      StrCpy $applicationDataDirectory "$APPDATA\sing-box-xuzhimo"
     ${endif}
     ${GetParameters} $R0
     ClearErrors
@@ -866,20 +866,20 @@ FunctionEnd
     ${endif}
   ${endif}
   ${if} $applicationDataDirectory == ""
-    StrCpy $fixedApplicationDataDirectory "$APPDATA\sing-box-reF1nd"
+    StrCpy $fixedApplicationDataDirectory "$APPDATA\sing-box-xuzhimo"
     StrCpy $userIndependentApplicationData ${BST_CHECKED}
   ${else}
     StrCpy $fixedApplicationDataDirectory $applicationDataDirectory
     StrCpy $userIndependentApplicationData ${BST_UNCHECKED}
   ${endif}
   SetShellVarContext current
-  StrCpy $userApplicationDataDirectory "$APPDATA\sing-box-reF1nd"
+  StrCpy $userApplicationDataDirectory "$APPDATA\sing-box-xuzhimo"
   SetShellVarContext all
   StrCpy $defaultInstallationDirectory $INSTDIR
   StrCpy $defaultApplicationDataDirectory $applicationDataDirectory
   StrCpy $defaultDaemonDataDirectory $daemonDataDirectory
   StrCpy $workingDirectory $daemonDataDirectory
-  StrCpy $dataTransitionStatePath "$APPDATA\sing-box-reF1nd-installer\data-transition.json"
+  StrCpy $dataTransitionStatePath "$APPDATA\sing-box-xuzhimo-installer\data-transition.json"
   InitPluginsDir
   File /oname=$PLUGINSDIR\installer-preflight.ps1 "${BUILD_RESOURCES_DIR}\installer-preflight.ps1"
   File /oname=$PLUGINSDIR\installer-service.ps1 "${BUILD_RESOURCES_DIR}\installer-service.ps1"
@@ -1652,7 +1652,7 @@ FunctionEnd
     ${endif}
   ${endif}
   DetailPrint "$(stoppingService)"
-  nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "if (Get-Service -Name sing-box-daemon-reF1nd -ErrorAction SilentlyContinue) { Stop-Service -Name sing-box-daemon-reF1nd -Force -ErrorAction Stop; (Get-Service -Name sing-box-daemon-reF1nd).WaitForStatus([System.ServiceProcess.ServiceControllerStatus]::Stopped, [TimeSpan]::FromSeconds(10)) }"'
+  nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "if (Get-Service -Name sing-box-daemon-xuzhimo -ErrorAction SilentlyContinue) { Stop-Service -Name sing-box-daemon-xuzhimo -Force -ErrorAction Stop; (Get-Service -Name sing-box-daemon-xuzhimo).WaitForStatus([System.ServiceProcess.ServiceControllerStatus]::Stopped, [TimeSpan]::FromSeconds(10)) }"'
   Pop $1
   ${if} $1 != 0
     Abort "$(stopServiceFailed)"
@@ -1847,7 +1847,7 @@ FunctionEnd
   StrCpy $applicationDataDirectory ""
   StrCpy $installationID ""
   SetShellVarContext all
-  StrCpy $daemonDataDirectory "$APPDATA\sing-box-daemon-reF1nd"
+  StrCpy $daemonDataDirectory "$APPDATA\sing-box-daemon-xuzhimo"
   StrCpy $0 0
   ReadRegDWORD $0 HKLM "${INSTALLATION_LAYOUT_REGISTRY_KEY}" "LayoutVersion"
   ${if} $0 == 2
@@ -1887,7 +1887,7 @@ FunctionEnd
       ${endif}
       ${if} $applicationDataDirectory == ""
         SetShellVarContext current
-        RMDir /r "$APPDATA\sing-box-reF1nd"
+        RMDir /r "$APPDATA\sing-box-xuzhimo"
         SetShellVarContext all
       ${endif}
       !insertmacro setInstallationLayoutRegistryView

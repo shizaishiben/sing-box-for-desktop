@@ -14,8 +14,8 @@ case "$1" in
 
         if [ -d /run/systemd/system ]; then
             systemctl daemon-reload || true
-            systemctl reset-failed sing-box-daemon-reF1nd.service || true
+            systemctl reset-failed sing-box-daemon-xuzhimo.service || true
         fi
-        rm -f /run/sing-box-reF1nd.socket
+        rm -f /run/sing-box-xuzhimo.socket
         ;;
 esac

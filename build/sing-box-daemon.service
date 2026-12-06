@@ -1,5 +1,5 @@
 [Unit]
-Description=sing-box reF1nd Service
+Description=sing-box xuzhimo Service
 After=network-online.target
 Wants=network-online.target
 
@@ -7,8 +7,8 @@ Wants=network-online.target
 Type=simple
 StateDirectoryMode=0700
 UMask=0077
-StateDirectory=sing-box-daemon-reF1nd
-ExecStart=/opt/sing-box-reF1nd/resources/daemon/sing-box-daemon run --working-directory /var/lib/sing-box-daemon-reF1nd --socket /run/sing-box-reF1nd.socket
+StateDirectory=sing-box-daemon-xuzhimo
+ExecStart=/opt/sing-box-xuzhimo/resources/daemon/sing-box-daemon run --working-directory /var/lib/sing-box-daemon-xuzhimo --socket /run/sing-box-xuzhimo.socket
 Restart=always
 RestartSec=5
 
