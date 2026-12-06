@@ -16,15 +16,15 @@ export function configureApplicationPaths(developmentUserDataPath: string): Appl
   if (configuredPaths !== null) {
     return configuredPaths;
   }
-  const defaultUserDataPath = join(app.getPath("appData"), "sing-box-reF1nd");
+  const defaultUserDataPath = join(app.getPath("appData"), "sing-box-xuzhimo");
   let paths: ApplicationPaths;
   if (developmentUserDataPath !== "") {
     paths = {
       userData: developmentUserDataPath,
       daemonData:
         process.platform === "win32"
-          ? "C:\\ProgramData\\sing-box-daemon-reF1nd"
-          : "/var/lib/sing-box-daemon-reF1nd",
+          ? "C:\\ProgramData\\sing-box-daemon-xuzhimo"
+          : "/var/lib/sing-box-daemon-xuzhimo",
     };
   } else if (process.platform === "win32" && app.isPackaged) {
     const layout = readWindowsInstallationLayout(defaultUserDataPath);
@@ -37,8 +37,8 @@ export function configureApplicationPaths(developmentUserDataPath: string): Appl
       userData: defaultUserDataPath,
       daemonData:
         process.platform === "win32"
-          ? "C:\\ProgramData\\sing-box-daemon-reF1nd"
-          : "/var/lib/sing-box-daemon-reF1nd",
+          ? "C:\\ProgramData\\sing-box-daemon-xuzhimo"
+          : "/var/lib/sing-box-daemon-xuzhimo",
     };
   }
 

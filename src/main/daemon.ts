@@ -17,9 +17,9 @@ if (process.platform === "win32" && app.isPackaged) {
 } else {
   const defaultSocketPath =
     process.platform === "win32"
-      ? "\\\\.\\pipe\\ProtectedPrefix\\Administrators\\sing-box-reF1nd"
+      ? "\\\\.\\pipe\\ProtectedPrefix\\Administrators\\sing-box-xuzhimo"
       : process.platform === "linux"
-        ? "/run/sing-box-reF1nd.socket"
+        ? "/run/sing-box-xuzhimo.socket"
         : null;
   const socketPath = developmentSwitchValue("daemon-socket") || defaultSocketPath;
   if (!socketPath) {
