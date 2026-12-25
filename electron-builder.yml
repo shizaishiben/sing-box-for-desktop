@@ -1,5 +1,5 @@
-appId: io.github.reF1nd.sing-box-desktop
-productName: sing-box-reF1nd
+appId: io.github.xuzhimo.sing-box-desktop
+productName: sing-box-xuzhimo
 copyright: nekohasekai
 publish: null
 afterPack: scripts/afterPack.cjs
@@ -41,18 +41,18 @@ extraResources:
     to: icons/512x512.png
 fileAssociations:
   - ext: bpf
-    name: sing-box-reF1nd profile
+    name: sing-box-xuzhimo profile
     description: sing-box profile
     mimeType: application/x-sing-box-profile
 linux:
-  appId: io.reF1nd.sfl
+  appId: io.xuzhimo.sfl
   syncDesktopName: true
-  executableName: sing-box-reF1nd
+  executableName: sing-box-xuzhimo
   icon: resources/icons
   synopsis: The universal proxy platform
   category: Network
   maintainer: 风蚀残叶 <ref1nd@thunder-cloud.cc>
-  vendor: reF1nd
+  vendor: xuzhimo
   protocols:
     - name: sing-box
       schemes:
@@ -72,7 +72,7 @@ linux:
       to: native/wayland_menu.node
   desktop:
     entry:
-      StartupWMClass: sing-box-reF1nd
+      StartupWMClass: sing-box-xuzhimo
   target:
     - deb
     - rpm
@@ -89,10 +89,10 @@ deb:
     - "--depends=libasound2t64 | libasound2"
     - --deb-compression-level=9
     - --before-remove=build/linux-before-remove.sh
-    - build/sing-box-daemon.service=/usr/lib/systemd/system/sing-box-daemon-reF1nd.service
-    - build/sing-box-daemon.preset=/usr/lib/systemd/system-preset/80-sing-box-daemon-reF1nd.preset
-    - build/io.reF1nd.sfl.policy=/usr/share/polkit-1/actions/io.reF1nd.sfl.policy
-    - build/io.reF1nd.sfl.metainfo.xml=/usr/share/metainfo/io.reF1nd.sfl.metainfo.xml
+    - build/sing-box-daemon.service=/usr/lib/systemd/system/sing-box-daemon-xuzhimo.service
+    - build/sing-box-daemon.preset=/usr/lib/systemd/system-preset/80-sing-box-daemon-xuzhimo.preset
+    - build/io.xuzhimo.sfl.policy=/usr/share/polkit-1/actions/io.xuzhimo.sfl.policy
+    - build/io.xuzhimo.sfl.metainfo.xml=/usr/share/metainfo/io.xuzhimo.sfl.metainfo.xml
 rpm:
   packageCategory: Applications/Internet
   afterInstall: build/linux-after-install.sh
@@ -108,10 +108,10 @@ rpm:
     - --rpm-rpmbuild-define=use_source_date_epoch_as_buildtime 1
     - --rpm-rpmbuild-define=clamp_mtime_to_source_date_epoch 1
     - --before-remove=build/linux-before-remove.sh
-    - build/sing-box-daemon.service=/usr/lib/systemd/system/sing-box-daemon-reF1nd.service
-    - build/sing-box-daemon.preset=/usr/lib/systemd/system-preset/80-sing-box-daemon-reF1nd.preset
-    - build/io.reF1nd.sfl.policy=/usr/share/polkit-1/actions/io.reF1nd.sfl.policy
-    - build/io.reF1nd.sfl.metainfo.xml=/usr/share/metainfo/io.reF1nd.sfl.metainfo.xml
+    - build/sing-box-daemon.service=/usr/lib/systemd/system/sing-box-daemon-xuzhimo.service
+    - build/sing-box-daemon.preset=/usr/lib/systemd/system-preset/80-sing-box-daemon-xuzhimo.preset
+    - build/io.xuzhimo.sfl.policy=/usr/share/polkit-1/actions/io.xuzhimo.sfl.policy
+    - build/io.xuzhimo.sfl.metainfo.xml=/usr/share/metainfo/io.xuzhimo.sfl.metainfo.xml
 pacman:
   artifactName: SFL-${version}-${arch}.pkg.tar.zst
   packageCategory: network
@@ -137,7 +137,7 @@ pacman:
     - --description=Linux client for sing-box, The universal proxy platform
     - --before-remove=build/linux-before-remove-pacman.sh
     - --after-upgrade=build/linux-after-install-pacman.sh
-    - build/sing-box-daemon.service=/usr/lib/systemd/system/sing-box-daemon-reF1nd.service
-    - build/sing-box-daemon.preset=/usr/lib/systemd/system-preset/80-sing-box-daemon-reF1nd.preset
-    - build/io.reF1nd.sfl.policy=/usr/share/polkit-1/actions/io.reF1nd.sfl.policy
-    - build/io.reF1nd.sfl.metainfo.xml=/usr/share/metainfo/io.reF1nd.sfl.metainfo.xml
+    - build/sing-box-daemon.service=/usr/lib/systemd/system/sing-box-daemon-xuzhimo.service
+    - build/sing-box-daemon.preset=/usr/lib/systemd/system-preset/80-sing-box-daemon-xuzhimo.preset
+    - build/io.xuzhimo.sfl.policy=/usr/share/polkit-1/actions/io.xuzhimo.sfl.policy
+    - build/io.xuzhimo.sfl.metainfo.xml=/usr/share/metainfo/io.xuzhimo.sfl.metainfo.xml
