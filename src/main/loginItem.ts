@@ -5,7 +5,7 @@ import { dirname, isAbsolute, join } from "node:path";
 
 export const LOGIN_ITEM_ARGUMENT = "--start-at-login";
 
-const LINUX_LOGIN_ITEM_NAME = "sing-box-reF1nd.desktop";
+const LINUX_LOGIN_ITEM_NAME = "sing-box-xuzhimo.desktop";
 
 function linuxLoginItemPath(): string {
   const environmentConfigHome = process.env.XDG_CONFIG_HOME;
@@ -47,9 +47,9 @@ function setLinuxOpenAtLogin(value: boolean) {
       "[Desktop Entry]",
       "Type=Application",
       "Version=1.0",
-      "Name=sing-box-reF1nd",
+      "Name=sing-box-xuzhimo",
       `Exec=${escapeDesktopExecArgument(app.getPath("exe"))} ${LOGIN_ITEM_ARGUMENT}`,
-      "Icon=sing-box-reF1nd",
+      "Icon=sing-box-xuzhimo",
       "Terminal=false",
       "StartupNotify=false",
       "X-GNOME-Autostart-enabled=true",
