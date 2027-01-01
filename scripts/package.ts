@@ -497,7 +497,7 @@ const linuxArchitectures = [
 ] as const;
 
 const linuxTargets = new Set(["deb", "rpm", "pacman"]);
-const linuxPackageName = "sing-box-for-desktop-ref1nd";
+const linuxPackageName = "sing-box-for-desktop-xuzhimo";
 
 async function packageLinux() {
   const requestedArchitectures = new Set<string>();
